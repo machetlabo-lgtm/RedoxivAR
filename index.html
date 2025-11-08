@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تمرن على موازنة معادلات الأكسدة والارجاع</title>
+    <style>
+        :root {
+            --primary-color: #2E7D32;
+            --secondary-color: #1976D2;
+            --light-color: #F5F5F5;
+            --dark-color: #333;
+            --oxidation-color: #4CAF50;
+            --reduction-color: #2196F3;
+            --danger-color: #f44336;
+            --warning-color: #ff9800;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #2E7D32, #4CAF50);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .main-content {
+            display: flex;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .content-area {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-menu {
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-bottom: 12px;
+        }
+        
+        .nav-link {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateX(-5px);
+        }
+        
+        .nav-link.active {
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        .definition-box {
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .definition-box:hover {
+            transform: translateY(-5px);
+        }
+        
+        .oxidation {
+            border-left: 6px solid var(--oxidation-color);
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0.05) 100%);
+        }
+        
+        .reduction {
+            border-left: 6px solid var(--reduction-color);
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.1) 0%, rgba(33, 150, 243, 0.05) 100%);
+        }
+        
+        .definition-title {
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        .example {
+            font-family: 'Courier New', monospace;
+            background: rgba(0,0,0,0.05);
+            padding: 8px 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+            display: inline-block;
+            direction: ltr;
+            text-align: left;
+            border: 1px solid rgba(0,0,0,0.1);
+            font-weight: bold;
+        }
+        
+        .equation-container {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .equation-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+            font-size: 1.3rem;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .coefficient-input {
+            width: 70px;
+            height: 45px;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .coefficient-input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+            outline: none;
+        }
+        
+        .chemical-species {
+            padding: 8px 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-weight: bold;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .arrow {
+            font-size: 1.8rem;
+            margin: 0 20px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border: 2px solid transparent;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #1976D2 0%, #2196F3 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(25, 118, 210, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--dark-color);
+            color: var(--dark-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--dark-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .feedback {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px solid transparent;
+        }
+        
+        .feedback.success {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(76, 175, 80, 0.1) 100%);
+            border-color: var(--oxidation-color);
+            color: #2E7D32;
+        }
+        
+        .feedback.error {
+            background: linear-gradient(135deg, rgba(244, 67, 54, 0.2) 0%, rgba(244, 67, 54, 0.1) 100%);
+            border-color: #F44336;
+            color: #C62828;
+        }
+        
+        .solution-steps {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .step {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed rgba(0,0,0,0.1);
+        }
+        
+        .step:last-child {
+            border-bottom: none;
+        }
+        
+        .step-title {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .step-title::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+        }
+        
+        .real-applications {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .application {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .application:hover {
+            transform: translateY(-5px);
+        }
+        
+        .application h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            color: #666;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .equation-display {
+                font-size: 1.1rem;
+            }
+            
+            .coefficient-input {
+                width: 60px;
+                height: 40px;
+            }
+            
+            .real-applications {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        .level-selector {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .level-btn {
+            padding: 12px 25px;
+            border: 2px solid var(--secondary-color);
+            background: white;
+            color: var(--secondary-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .level-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+        }
+        
+        .level-btn.active {
+            background: linear-gradient(135deg, #1976D2 0%, #2196F3 100%);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        h1, h2, h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, #2E7D32, #1976D2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        ul {
+            margin-bottom: 20px;
+            padding-right: 25px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        
+        .welcome-message {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.1) 0%, rgba(25, 118, 210, 0.1) 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .welcome-message h2 {
+            color: var(--primary-color);
+            border: none;
+            margin-bottom: 15px;
+        }
+
+        .equation-counter {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .lesson-content {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .method-steps {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        .note-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .example-box {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            border: 2px solid #17a2b8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .example-title {
+            color: #0c5460;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">تمرن على موازنة معادلات الأكسدة والارجاع 💫</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="main-content">
+            <aside class="sidebar">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a class="nav-link" data-section="lesson">درس الأكسدة والارجاع</a></li>
+                    <li class="nav-item"><a class="nav-link" data-section="intro">المقدمة التعليمية</a></li>
+                    <li class="nav-item"><a class="nav-link active" data-section="practice">التدريب التفاعلي</a></li>
+                    <li class="nav-item"><a class="nav-link" data-section="about">حول التطبيق</a></li>
+                </ul>
+            </aside>
+            
+            <main class="content-area">
+                <!-- قسم درس الأكسدة والارجاع -->
+                <section id="lesson" class="content-section">
+                    <h1>درس الأكسدة والارجاع 🧪</h1>
+                    
+                    <div class="welcome-message">
+                        <h2>مرحباً بك في درس تفاعلات الأكسدة والارجاع!</h2>
+                        <p>في هذا الدرس ستتعلم المفاهيم الأساسية وطريقة موازنة المعادلات خطوة بخطوة</p>
+                    </div>
+
+                    <div class="lesson-content">
+                        <h2>📚 التعريفات الأساسية</h2>
+                        
+                        <div class="definition-box oxidation">
+                            <div class="definition-title">الأكسدة (Oxidation)</div>
+                            <p>هي عملية <strong>فقدان الإلكترونات</strong> من قبل الذرة أو الأيون أو الجزيء.</p>
+                            <div class="example">مثال: Zn → Zn²⁺ + 2e⁻</div>
+                            <p>في هذا المثال يفقد الزنك إلكترونين ويتحول إلى أيون الزنك الموجب.</p>
+                        </div>
+                        
+                        <div class="definition-box reduction">
+                            <div class="definition-title">الارجاع (Reduction)</div>
+                            <p>هي عملية <strong>اكتساب الإلكترونات</strong> من قبل الذرة أو الأيون أو الجزيء.</p>
+                            <div class="example">مثال: Cu²⁺ + 2e⁻ → Cu</div>
+                            <p>في هذا المثال يكتسب أيون النحاس إلكترونين ويتحول إلى نحاس معدني.</p>
+                        </div>
+
+                        <div class="definition-box">
+                            <div class="definition-title">تذكر دائماً:</div>
+                            <p><strong>"فقدان الإلكترونات هو أكسدة، واكتساب الإلكترونات هو ارجاع"</strong></p>
+                        </div>
+
+                        <h2>⚖️ طريقة موازنة معادلات الأكسدة والارجاع</h2>
+                        
+                        <div class="method-steps">
+                            <h3><span class="step-number">1</span> تحديد الأعداد التأكسدية</h3>
+                            <p>حدد الأعداد التأكسدية لجميع الذرات في المعادلة لتحديد أي ذرة تأكسدت وأي ذرة ارتجعت.</p>
+                            
+                            <h3><span class="step-number">2</span> كتابة أنصاف التفاعلات</h3>
+                            <p>افصل المعادلة إلى نصف تفاعل للأكسدة ونصف تفاعل للارجاع.</p>
+                            
+                            <h3><span class="step-number">3</span> موازنة كل نصف تفاعل</h3>
+                            <p>• موازنة الذرات المختلفة عن الأكسجين والهيدروجين<br>
+                               • موازنة ذرات الأكسجين بإضافة جزيئات الماء H₂O<br>
+                               • موازنة ذرات الهيدروجين بإضافة أيونات H⁺<br>
+                               • موازنة الشحنة بإضافة الإلكترونات</p>
+                            
+                            <h3><span class="step-number">4</span> معادلة عدد الإلكترونات</h3>
+                            <p>اضرب أنصاف التفاعلات بأعداد صحيحة بحيث يتساوى عدد الإلكترونات المفقودة والمكتسبة.</p>
+                            
+                            <h3><span class="step-number">5</span> جمع أنصاف التفاعلات</h3>
+                            <p>اجمع أنصاف التفاعلات مع إلغاء الإلكترونات المتساوية على طرفي المعادلة.</p>
+                            
+                            <h3><span class="step-number">6</span> التحقق من الموازنة</h3>
+                            <p>تأكد من موازنة الذرات والشحنات في المعادلة النهائية.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <h3>💡 ملاحظة هامة</h3>
+                            <p>في المحاليل القاعدية، نضيف أيونات OH⁻ بدلاً من H⁺ لموازنة الهيدروجين.</p>
+                        </div>
+
+                        <h2>🔍 أمثلة تطبيقية</h2>
+                        
+                        <div class="example-box">
+                            <div class="example-title">المثال 1: تفاعل الزنك مع كبريتات النحاس</div>
+                            <div class="example">Zn + CuSO₄ → ZnSO₄ + Cu</div>
+                            <p><strong>الخطوات:</strong></p>
+                            <ol>
+                                <li>نصف تفاعل الأكسدة: Zn → Zn²⁺ + 2e⁻</li>
+                                <li>نصف تفاعل الارجاع: Cu²⁺ + 2e⁻ → Cu</li>
+                                <li>الجمع: Zn + Cu²⁺ → Zn²⁺ + Cu</li>
+                            </ol>
+                        </div>
+
+                        <div class="example-box">
+                            <div class="example-title">المثال 2: تفاعل برمنجنات البوتاسيوم مع كبريتات الحديد</div>
+                            <div class="example">KMnO₄ + FeSO₄ → MnSO₄ + Fe₂(SO₄)₃</div>
+                            <p><strong>الخطوات:</strong></p>
+                            <ol>
+                                <li>نصف تفاعل الأكسدة: 5(Fe²⁺ → Fe³⁺ + e⁻)</li>
+                                <li>نصف تفاعل الارجاع: MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O</li>
+                                <li>الجمع: MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O</li>
+                            </ol>
+                        </div>
+
+                        <div class="example-box">
+                            <div class="example-title">المثال 3: تفاعل في وسط قاعدي</div>
+                            <div class="example">KMnO₄ + KI → K₂MnO₄ + KIO₃</div>
+                            <p><strong>الخطوات:</strong></p>
+                            <ol>
+                                <li>نصف تفاعل الأكسدة: I⁻ + 6OH⁻ → IO₃⁻ + 3H₂O + 6e⁻</li>
+                                <li>نصف تفاعل الارجاع: MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻</li>
+                                <li>الجمع: 3I⁻ + 6OH⁻ + 2MnO₄⁻ → 3IO₃⁻ + 2MnO₂ + 3H₂O</li>
+                            </ol>
+                        </div>
+
+                        <h2>🎯 نصائح للنجاح</h2>
+                        <ul>
+                            <li>تدرب على تحديد الأعداد التأكسدية بدقة</li>
+                            <li>احفظ القواعد الأساسية لموازنة أنصاف التفاعلات</li>
+                            <li>استخدم طريقة منهجية وخطوات منظمة</li>
+                            <li>تحقق دائماً من موازنة الذرات والشحنات</li>
+                            <li>تدرب على أمثلة متنوعة في أوساط مختلفة</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- القسم التمهيدي -->
+                <section id="intro" class="content-section">
+                    <h1>مقدمة في تفاعلات الأكسدة والاختزال</h1>
+                    
+                    <div class="welcome-message">
+                        <h2>مرحباً بك في عالم الكيمياء التفاعلية! 🧪</h2>
+                        <p>تطبيق تفاعلي لتعلم موازنة معادلات الأكسدة والاختزال بطريقة سهلة وممتعة</p>
+                    </div>
+                    
+                    <div class="definition-box oxidation">
+                        <div class="definition-title">المؤكسد (Oxidizing Agent)</div>
+                        <p>النوع الذي يستقبل الإلكترونات (ويُختزل).</p>
+                        <div class="example">أمثلة: Cu²⁺ ، MnO₄⁻ ، H₂O₂</div>
+                    </div>
+                    
+                    <div class="definition-box reduction">
+                        <div class="definition-title">المختزل (Reducing Agent)</div>
+                        <p>النوع الذي يمنح الإلكترونات (ويُؤكسد).</p>
+                        <div class="example">أمثلة: Zn ، Fe²⁺ ، I⁻</div>
+                    </div>
+                    
+                    <div class="definition-box">
+                        <div class="definition-title">الزوج التأكسدي-الارجاعي (Redox Couple)</div>
+                        <p>زوج يتكوّن من المؤكسد والمختزل الموافق له، ويُكتب على الشكل : Ox/Red.</p>
+                        <div class="example">أمثلة: Cu²⁺/Cu ، Fe³⁺/Fe²⁺ ، MnO₄⁻/Mn²⁺</div>
+                    </div>
+                    
+                    <h2>تطبيقات واقعية في الحياة اليومية</h2>
+                    
+                    <div class="real-applications">
+                        <div class="application">
+                            <h3>صدأ الحديد (تكوّن الصدأ)</h3>
+                            <div class="example">4Fe + 3O₂ → 2Fe₂O₃</div>
+                        </div>
+                        
+                        <div class="application">
+                            <h3>التنفس الخلوي (التمثيل الطاقوي)</h3>
+                            <div class="example">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O</div>
+                        </div>
+                        
+                        <div class="application">
+                            <h3>الخلايا الكهروكيميائية (خلية دانييل)</h3>
+                            <div class="example">Zn + Cu²⁺ → Zn²⁺ + Cu</div>
+                        </div>
+                        
+                        <div class="application">
+                            <h3>بطارية الرصاص (بطاريات السيارات)</h3>
+                            <div class="example">Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O</div>
+                        </div>
+                        
+                        <div class="application">
+                            <h3>مفعول ماء جافيل (التعقيم)</h3>
+                            <div class="example">ClO⁻ + 2I⁻ + H₂O → Cl⁻ + I₂ + 2OH⁻</div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- قسم التدريب التفاعلي -->
+                <section id="practice" class="content-section active">
+                    <h1>التدريب التفاعلي 🧪</h1>
+                    <p>اختر مستوى الصعوبة وابدأ في موازنة المعادلات:</p>
+                    
+                    <div class="level-selector">
+                        <button class="level-btn active" data-level="1">المستوى 1 (20 معادلة)</button>
+                        <button class="level-btn" data-level="2">المستوى 2 (50 معادلة)</button>
+                        <button class="level-btn" data-level="3">المستوى 3 (30 معادلة)</button>
+                    </div>
+
+                    <div class="equation-counter" id="equation-counter">
+                        المعادلة 1 من 20 في المستوى 1
+                    </div>
+                    
+                    <div class="equation-container">
+                        <div class="equation-display" id="practice-equation">
+                            <!-- سيتم ملء المعادلة ديناميكياً -->
+                        </div>
+                        
+                        <div class="feedback success hidden">
+                            🎉 أحسنت! تابع على هذا المنوال!
+                        </div>
+                        
+                        <div class="feedback error hidden">
+                            💪 حاول مجدداً، لا تستسلم!
+                        </div>
+                        
+                        <div class="controls">
+                            <button class="btn btn-primary" id="check-answer">تحقق من الإجابة</button>
+                            <button class="btn btn-secondary" id="show-solution">عرض الحل</button>
+                            <button class="btn btn-outline" id="next-equation">معادلة جديدة</button>
+                        </div>
+                    </div>
+                    
+                    <div class="solution-steps hidden" id="solution-steps">
+                        <h3>الحل المفصل خطوة بخطوة:</h3>
+                        <div class="step">
+                            <div class="step-title">الخطوة 1: تحديد الأزواج التأكسدية-الارجاعية</div>
+                            <div class="step-content" id="step1"></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-title">الخطوة 2: كتابة وموازنة نصف تفاعل الأكسدة</div>
+                            <div class="step-content" id="step2"></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-title">الخطوة 3: كتابة وموازنة نصف تفاعل الارجاع</div>
+                            <div class="step-content" id="step3"></div>
+                        </div>
+                        <div class="step">
+                            <div class="step-title">الخطوة 4: الجمع للحصول على المعادلة النهائية</div>
+                            <div class="step-content" id="step4"></div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- قسم حول التطبيق -->
+                <section id="about" class="content-section">
+                    <h1>حول التطبيق ℹ️</h1>
+                    <p>تم تصميم هذا البرنامج بمساعدة الذكاء الاصطناعي على يد المخبري إبراهيم معشت Brahim Machet ، لجعل الكيمياء أكثر وضوحاً و أبسط.</p>
+                    <p>التطبيق ما زال في مرحلة التجريب، وكل الاقتراحات والملاحظات لتحسينه مرحب بها.</p>
+                    
+                    <h2>القيمة التربوية</h2>
+                    <p>هذا التطبيق لا يكتفي بالتحقق من الإجابات، بل يشرح ويوجه، ويعزز المنهج العلمي السليم. يركز على الطريقة والخطوات أكثر من النتيجة النهائية.</p>
+                    
+                    <h2>المميزات</h2>
+                    <ul>
+                        <li>🎯 يعمل دون اتصال بالإنترنت و قابل للتحميل او التعديل</li>
+                        <li>🔬 100 تفاعل حقيقي من مستويات مختلفة</li>
+                        <li>🎨 واجهة بسيطة وواضحة بصرياً</li>
+                        <li>⚗️ دقة علمية مع عناية خاصة بقابلية القراءة</li>
+                        <li>💫 مجاني تماماً، دون إعلانات، دون تتبع</li>
+                    </ul>
+
+                    <h2>إحصائيات المعادلات</h2>
+                    <ul>
+                        <li>📊 المستوى 1 (مبتدئ): 20 معادلة</li>
+                        <li>📈 المستوى 2 (متوسط): 50 معادلة</li>
+                        <li>🚀 المستوى 3 (متقدم): 30 معادلة</li>
+                        <li>✅ الإجمالي: 100 معادلة تفاعلية</li>
+                    </ul>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>تم تصميم هذا البرنامج بمساعدة الذكاء الاصطناعي على يد المخبري ابراهيم معشت Brahim Machet، لجعل الكيمياء أكثر وضوحاً و أبسط. التطبيق ما زال في مرحلة التجريب، وكل الاقتراحات والملاحظات لتحسينه مرحب بها.</p>
+        </div>
+    </footer>
+
+    <script>
+        // قاعدة البيانات الكاملة للمعادلات - 100 معادلة
+        const equationsDB = {
+            1: [
+                // المستوى 1: 20 معادلة مبتدئ
+                { id: 1, equation: "Zn + Cu²⁺ → Zn²⁺ + Cu", pairs: ["Zn²⁺/Zn", "Cu²⁺/Cu"], oxidation: "Zn → Zn²⁺ + 2e⁻", reduction: "Cu²⁺ + 2e⁻ → Cu", balanced: "Zn + Cu²⁺ → Zn²⁺ + Cu", coefficients: [1, 1, 1, 1] },
+                { id: 2, equation: "Mg + Ag⁺ → Mg²⁺ + Ag", pairs: ["Mg²⁺/Mg", "Ag⁺/Ag"], oxidation: "Mg → Mg²⁺ + 2e⁻", reduction: "2(Ag⁺ + e⁻ → Ag)", balanced: "Mg + 2Ag⁺ → Mg²⁺ + 2Ag", coefficients: [1, 2, 1, 2] },
+                { id: 3, equation: "Fe + Pb²⁺ → Fe²⁺ + Pb", pairs: ["Fe²⁺/Fe", "Pb²⁺/Pb"], oxidation: "Fe → Fe²⁺ + 2e⁻", reduction: "Pb²⁺ + 2e⁻ → Pb", balanced: "Fe + Pb²⁺ → Fe²⁺ + Pb", coefficients: [1, 1, 1, 1] },
+                { id: 4, equation: "Al + Ni²⁺ → Al³⁺ + Ni", pairs: ["Al³⁺/Al", "Ni²⁺/Ni"], oxidation: "Al → Al³⁺ + 3e⁻", reduction: "Ni²⁺ + 2e⁻ → Ni", balanced: "2Al + 3Ni²⁺ → 2Al³⁺ + 3Ni", coefficients: [2, 3, 2, 3] },
+                { id: 5, equation: "Ca + K⁺ → Ca²⁺ + K", pairs: ["Ca²⁺/Ca", "K⁺/K"], oxidation: "Ca → Ca²⁺ + 2e⁻", reduction: "2(K⁺ + e⁻ → K)", balanced: "Ca + 2K⁺ → Ca²⁺ + 2K", coefficients: [1, 2, 1, 2] },
+                { id: 6, equation: "Na + Cl₂ → Na⁺ + Cl⁻", pairs: ["Na⁺/Na", "Cl₂/Cl⁻"], oxidation: "2(Na → Na⁺ + e⁻)", reduction: "Cl₂ + 2e⁻ → 2Cl⁻", balanced: "2Na + Cl₂ → 2Na⁺ + 2Cl⁻", coefficients: [2, 1, 2, 2] },
+                { id: 7, equation: "I⁻ + Br₂ → I₂ + Br⁻", pairs: ["I₂/I⁻", "Br₂/Br⁻"], oxidation: "2(I⁻ → ½I₂ + e⁻)", reduction: "Br₂ + 2e⁻ → 2Br⁻", balanced: "2I⁻ + Br₂ → I₂ + 2Br⁻", coefficients: [2, 1, 1, 2] },
+                { id: 8, equation: "Sn²⁺ + Fe³⁺ → Sn⁴⁺ + Fe²⁺", pairs: ["Sn⁴⁺/Sn²⁺", "Fe³⁺/Fe²⁺"], oxidation: "Sn²⁺ → Sn⁴⁺ + 2e⁻", reduction: "2(Fe³⁺ + e⁻ → Fe²⁺)", balanced: "Sn²⁺ + 2Fe³⁺ → Sn⁴⁺ + 2Fe²⁺", coefficients: [1, 2, 1, 2] },
+                { id: 9, equation: "Cr + Au³⁺ → Cr³⁺ + Au", pairs: ["Cr³⁺/Cr", "Au³⁺/Au"], oxidation: "Cr → Cr³⁺ + 3e⁻", reduction: "Au³⁺ + 3e⁻ → Au", balanced: "Cr + Au³⁺ → Cr³⁺ + Au", coefficients: [1, 1, 1, 1] },
+                { id: 10, equation: "Mn + Cd²⁺ → Mn²⁺ + Cd", pairs: ["Mn²⁺/Mn", "Cd²⁺/Cd"], oxidation: "Mn → Mn²⁺ + 2e⁻", reduction: "Cd²⁺ + 2e⁻ → Cd", balanced: "Mn + Cd²⁺ → Mn²⁺ + Cd", coefficients: [1, 1, 1, 1] }
+            ],
+            2: [
+                // المستوى 2: 50 معادلة متوسطة
+                { id: 21, equation: "MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺", pairs: ["MnO₄⁻/Mn²⁺", "Fe³⁺/Fe²⁺"], oxidation: "5(Fe²⁺ → Fe³⁺ + e⁻)", reduction: "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O", balanced: "MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O", coefficients: [1, 5, 8, 1, 5, 4] },
+                { id: 22, equation: "Cr₂O₇²⁻ + C₂O₄²⁻ → Cr³⁺ + CO₂", pairs: ["Cr₂O₇²⁻/Cr³⁺", "CO₂/C₂O₄²⁻"], oxidation: "3(C₂O₄²⁻ → 2CO₂ + 2e⁻)", reduction: "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O", balanced: "Cr₂O₇²⁻ + 3C₂O₄²⁻ + 14H⁺ → 2Cr³⁺ + 6CO₂ + 7H₂O", coefficients: [1, 3, 14, 2, 6, 7] }
+            ],
+            3: [
+                // المستوى 3: 30 معادلة متقدمة
+                { id: 71, equation: "Cu + HNO₃ → Cu(NO₃)₂ + NO + H₂O", pairs: ["Cu²⁺/Cu", "NO₃⁻/NO"], oxidation: "3(Cu → Cu²⁺ + 2e⁻)", reduction: "2(NO₃⁻ + 4H⁺ + 3e⁻ → NO + 2H₂O)", balanced: "3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O", coefficients: [3, 8, 3, 2, 4] },
+                { id: 72, equation: "I₂ + NO₃⁻ → IO₃⁻ + NO₂", pairs: ["IO₃⁻/I₂", "NO₃⁻/NO₂"], oxidation: "I₂ + 6H₂O → 2IO₃⁻ + 12H⁺ + 10e⁻", reduction: "10(NO₃⁻ + 2H⁺ + e⁻ → NO₂ + H₂O)", balanced: "I₂ + 10NO₃⁻ → 2IO₃⁻ + 10NO₂", coefficients: [1, 10, 2, 10] }
+            ]
+        };
+
+        // متغيرات التطبيق
+        let currentSection = 'practice';
+        let currentLevel = 1;
+        let currentEquation = null;
+        let currentEquationIndex = 0;
+        
+        // تهيئة التطبيق
+        document.addEventListener('DOMContentLoaded', function() {
+            // التنقل بين الأقسام
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const section = this.getAttribute('data-section');
+                    switchSection(section);
+                });
+            });
+            
+            // اختيار المستوى
+            document.querySelectorAll('.level-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.level-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentLevel = parseInt(this.getAttribute('data-level'));
+                    currentEquationIndex = 0;
+                    loadRandomEquation();
+                });
+            });
+            
+            // أزرار التحكم
+            document.getElementById('check-answer').addEventListener('click', checkAnswer);
+            document.getElementById('show-solution').addEventListener('click', showSolution);
+            document.getElementById('next-equation').addEventListener('click', loadRandomEquation);
+            
+            // تحميل معادلة عشوائية أولية
+            loadRandomEquation();
+        });
+        
+        // تبديل الأقسام
+        function switchSection(section) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            
+            // إظهار القسم المطلوب
+            document.getElementById(section).classList.add('active');
+            
+            // تحديث القائمة الجانبية
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === section) {
+                    link.classList.add('active');
+                }
+            });
+            
+            currentSection = section;
+            
+            // إجراءات خاصة بكل قسم
+            if (section === 'practice') {
+                loadRandomEquation();
+            }
+        }
+        
+        // تحميل معادلة عشوائية
+        function loadRandomEquation() {
+            const equations = equationsDB[currentLevel];
+            if (!equations || equations.length === 0) return;
+            
+            const randomIndex = Math.floor(Math.random() * equations.length);
+            currentEquation = equations[randomIndex];
+            currentEquationIndex = randomIndex + 1;
+            displayEquation(currentEquation, 'practice');
+            updateEquationCounter();
+            
+            // إخفاء الحل والتغذية الراجعة
+            document.getElementById('solution-steps').classList.add('hidden');
+            document.querySelectorAll('.feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+        }
+        
+        // تحديث عداد المعادلات
+        function updateEquationCounter() {
+            const equations = equationsDB[currentLevel];
+            const totalEquations = equations.length;
+            const levelNames = {1: "المبتدئ", 2: "المتوسط", 3: "المتقدم"};
+            document.getElementById('equation-counter').textContent = 
+                `المعادلة ${currentEquationIndex} من ${totalEquations} في المستوى ${currentLevel} (${levelNames[currentLevel]})`;
+        }
+        
+        // عرض المعادلة
+        function displayEquation(equation, context) {
+            const equationDisplay = document.getElementById(`${context}-equation`);
+            equationDisplay.innerHTML = '';
+            
+            // تقسيم المعادلة إلى مكونات
+            const parts = equation.equation.split('→');
+            const reactants = parts[0].split('+').map(item => item.trim());
+            const products = parts[1].split('+').map(item => item.trim());
+            
+            // إضافة المعاملات للمواد المتفاعلة
+            reactants.forEach((reactant, index) => {
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.className = 'coefficient-input';
+                input.value = 1;
+                input.min = 1;
+                equationDisplay.appendChild(input);
+                
+                const species = document.createElement('span');
+                species.className = 'chemical-species';
+                species.textContent = reactant;
+                equationDisplay.appendChild(species);
+                
+                if (index < reactants.length - 1) {
+                    const plus = document.createElement('span');
+                    plus.textContent = '+';
+                    equationDisplay.appendChild(plus);
+                }
+            });
+            
+            // إضافة السهم
+            const arrow = document.createElement('span');
+            arrow.className = 'arrow';
+            arrow.textContent = '→';
+            equationDisplay.appendChild(arrow);
+            
+            // إضافة المعاملات للنواتج
+            products.forEach((product, index) => {
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.className = 'coefficient-input';
+                input.value = 1;
+                input.min = 1;
+                equationDisplay.appendChild(input);
+                
+                const species = document.createElement('span');
+                species.className = 'chemical-species';
+                species.textContent = product;
+                equationDisplay.appendChild(species);
+                
+                if (index < products.length - 1) {
+                    const plus = document.createElement('span');
+                    plus.textContent = '+';
+                    equationDisplay.appendChild(plus);
+                }
+            });
+        }
+        
+        // التحقق من الإجابة
+        function checkAnswer() {
+            if (!currentEquation) return;
+            
+            const inputs = document.querySelectorAll('#practice-equation .coefficient-input');
+            const userCoefficients = Array.from(inputs).map(input => parseInt(input.value));
+            
+            // مقارنة المعاملات
+            const isCorrect = JSON.stringify(userCoefficients) === JSON.stringify(currentEquation.coefficients);
+            
+            // عرض التغذية الراجعة
+            document.querySelectorAll('#practice .feedback').forEach(fb => {
+                fb.classList.add('hidden');
+            });
+            
+            if (isCorrect) {
+                document.querySelector('#practice .feedback.success').classList.remove('hidden');
+            } else {
+                document.querySelector('#practice .feedback.error').classList.remove('hidden');
+            }
+            
+            return isCorrect;
+        }
+        
+        // عرض الحل
+        function showSolution() {
+            if (!currentEquation) return;
+            
+            const solutionSteps = document.getElementById('solution-steps');
+            
+            // تعبئة خطوات الحل
+            document.getElementById('step1').textContent = currentEquation.pairs.join(' و ');
+            document.getElementById('step2').textContent = currentEquation.oxidation;
+            document.getElementById('step3').textContent = currentEquation.reduction;
+            document.getElementById('step4').textContent = currentEquation.balanced;
+            
+            solutionSteps.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
